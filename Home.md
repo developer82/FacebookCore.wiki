@@ -6,7 +6,7 @@ FacebookCore is an unofficial .NET Core SDK for Facebook API.
 **Contents**
 * [Installation](https://github.com/developer82/FacebookCore/wiki/Installing-FacebookCore)
 * [Getting Started](https://github.com/developer82/FacebookCore/wiki/Getting-Started)
-* Facebook Generic Collections
+* [Generic Collections](https://github.com/developer82/FacebookCore/wiki/Generic-Collections)
 * App API
 * Places API
 * Contributing
