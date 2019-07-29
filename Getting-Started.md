@@ -20,4 +20,4 @@ JObject result = client.GetAsync("/me", "[authntication_token]").Result;
 
 _**Note:** In the example the `.Result` is used just as demonstration. This is a completely asynchronous method._
 
-The result you would be getting is just a [www.newtonsoft json](https://www.newtonsoft.com/json) with the result set of your call. When making this call you are in-charge of mapping the result data back. When you would be using the API abstractions in this library it would already be done for you to ready entities.
+The result you would be getting is just a [newtonsoft json](https://www.newtonsoft.com/json) with the result set of your call. When making this call you are in-charge of mapping the result data back. When you would be using the API abstractions in this library it would already be done for you to ready entities.
