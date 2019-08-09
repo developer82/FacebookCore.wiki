@@ -59,3 +59,5 @@ private static MyObject MyObjectMapper(JToken data)
     return result;
 }
 ```
+
+A complete collection could be found [here](https://github.com/developer82/FacebookCore/blob/master/FacebookCore/Collections/PlacesCollection.cs).
