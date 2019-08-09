@@ -24,3 +24,38 @@ FacebookCollection(FacebookClient client, string query, string token, Func<JToke
 | token  	| Authorization token to make the request (if needed). The token is required when requesting data from APIs such as user information or app information. Not all APIs require a token - some information is available publicly. Consult the [Facebook documentation](https://developers.facebook.com/docs) for more information. 	|
 | mapper  	| Your function which will be responsible parsing the information gotten back from the Facebook API into an object of your type `T`. 	|
 | cursor  	| The first call does not require this object, but if you wish to navigate between results pages you would need to supply the cursor. The cursor is managed for you as part of the collection and you can find a `Cursor` property with the object once the collection is populated.	|
+
+### Abstracting a collection
+
+Collections already part of this API (such as `PlacesCollection`) are abstracted for easier use. To create an abstract collection, first inherit from the `FacebookCollection` class:
+
+```
+public class CustomCollection : FacebookCollection<MyObject>
+```
+
+Overwrite the `BeforeAsync` and `AfterAsync` so the objects returned are cast back to your own collection object (making working with it much nicer):
+
+```
+public new async Task<PlacesCollection> BeforeAsync()
+{
+    FacebookCollection<MyObject> collection = await base.BeforeAsync();
+    return (CustomCollection)collection;
+}
+
+public new async Task<PlacesCollection> AfterAsync()
+{
+    FacebookCollection<MyObject> collection = await base.AfterAsync();
+    return (CustomCollection)collection;
+}
+```
+
+Write your own mapper - A mapper maps the result returned by the Facebook API to your own object type:
+
+```
+private static MyObject MyObjectMapper(JToken data)
+{
+    MyObject result = new MyObject();
+    /* Mapping magic here */
+    return result;
+}
+```
