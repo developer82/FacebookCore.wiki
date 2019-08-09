@@ -6,7 +6,13 @@ The APIs already implemented in this library make use of that generic collection
 
 ## The FacebookCollection Class
 
-If you wish to manually create a `FacebookCollection` let's have a look at the constructor and what you would need to pass to it in order to create a collection that will retrieve the items from Facebook API and populate:
+Then creating a new collection you would need to specify the type of the objects in the collection:
+
+```
+FacebookCollection<MyObject> results = new FacebookCollection<MyObject>(/*arguments*/);
+```
+
+To manually create a `FacebookCollection` let's have a look at the constructor and what you would need to pass to it in order to create a collection that will retrieve the items from Facebook API and populate:
 
 ```
 FacebookCollection(FacebookClient client, string query, string token, Func<JToken, T> mapper, FacebookCursor cursor = null)
